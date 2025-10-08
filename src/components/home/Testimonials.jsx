@@ -12,64 +12,88 @@ import {
   Database,
 } from "lucide-react";
 
-// --- Data Structure for Unique Testimonial System ---
+// --- Custom Color Definitions ---
+// Primary Blue: #1D71B8
+const PRIMARY_BLUE_CLASS = 'text-[#1D71B8]'; 
+const LIGHT_BLUE_ACCENT = 'bg-sky-50'; // Light background for blue accents
+const PRIMARY_BLUE_BORDER = 'border-[#1D71B8]'; // Strong border for active blue tabs
+const PRIMARY_BLUE_RING = 'ring-[#1D71B8]'; // Strong ring for active blue tabs
+
+// Secondary Orange: #F88D1A
+const PRIMARY_ORANGE_CLASS = 'text-[#F88D1A]';
+const PRIMARY_ORANGE_RING = 'ring-[#F88D1A]'; // Strong ring for active orange tabs
+
+// --- Data Structure for Unique Testimonial System (Colors Updated) ---
 const coursePaths = [
   {
     id: "fullstack",
     name: "Full Stack Developer",
     icon: Code,
-    accent: "border-indigo-600 text-indigo-600",
+    // Theme 1: Primary Blue Accent
+    accent: PRIMARY_BLUE_CLASS,
+    border: PRIMARY_BLUE_BORDER,
+    ring: PRIMARY_BLUE_RING,
   },
   {
     id: "digital",
     name: "Digital Marketing",
     icon: Megaphone,
-    accent: "border-amber-600 text-amber-600",
+    // Theme 2: Primary Orange Accent
+    accent: PRIMARY_ORANGE_CLASS,
+    border: 'border-[#F88D1A]',
+    ring: PRIMARY_ORANGE_RING,
   },
   {
     id: "frontend",
     name: "Frontend Developer",
     icon: Laptop,
-    accent: "border-pink-600 text-pink-600",
+    // Theme 1: Primary Blue Accent
+    accent: PRIMARY_BLUE_CLASS,
+    border: PRIMARY_BLUE_BORDER,
+    ring: PRIMARY_BLUE_RING,
   },
   {
     id: "python",
     name: "Python Developer",
     icon: Database,
-    accent: "border-green-600 text-green-600",
+    // Theme 2: Primary Orange Accent
+    accent: PRIMARY_ORANGE_CLASS,
+    border: 'border-[#F88D1A]',
+    ring: PRIMARY_ORANGE_RING,
   },
 ];
 
 const testimonials = [
   {
     id: 1,
-    name: "Priya Sharma",
+    name: "Sushant Swain",
     role: "Software Engineer, Infosys",
     pathId: "fullstack",
     quote:
       "The MERN stack projects were exactly what my current role demanded. I landed the job two weeks after graduation. Unbeatable practical experience.",
+    // Skills use theme-appropriate colors
     skills: [
-      { name: "React Proficiency", level: 95, color: "bg-blue-500" },
-      { name: "Node.js Backend", level: 88, color: "bg-green-500" },
-      { name: "Database Design", level: 90, color: "bg-purple-500" },
+      { name: "React Proficiency", level: 95, color: "bg-sky-500" },
+      { name: "Node.js Backend", level: 88, color: "bg-green-500" }, // Keeping green for success/growth
+      { name: "Database Design", level: 90, color: "bg-indigo-500" },
     ],
   },
   {
     id: 2,
-    name: "Arjun Rao",
+    name: "Abhisek Pradhan",
     role: "Sr. SEO Specialist, Wipro",
     pathId: "digital",
     quote:
       "I boosted my previous company's organic traffic by 150% using strategies I learned in the first module. This course is pure ROI.",
     skills: [
-      { name: "SEO & Analytics", level: 92, color: "bg-amber-500" },
+      { name: "SEO & Analytics", level: 92, color: "bg-amber-500" }, // Using theme-aligned amber
       { name: "PPC Management", level: 85, color: "bg-red-500" },
       { name: "Content Marketing", level: 80, color: "bg-orange-500" },
     ],
   },
   {
     id: 3,
-    name: "Sneha Patel",
+    name: "Subham Mishra",
     role: "UI/UX Designer & Dev",
     pathId: "frontend",
     quote:
@@ -82,7 +106,7 @@ const testimonials = [
   },
   {
     id: 4,
-    name: "Vikram Gupta",
+    name: "Sheik Alfaz",
     role: "Data Analyst, HCL",
     pathId: "python",
     quote:
@@ -106,12 +130,9 @@ const testimonials = [
       { name: "Content Marketing", level: 85, color: "bg-orange-500" },
     ],
   },
-  // Add more testimonials here (must have unique IDs)
 ];
 
-// --- Sub-components for structure and animation ---
-
-// Skill Bar Component (Visualizes growth)
+// --- Sub-components (SkillBar Unchanged, relies on dynamic data) ---
 const SkillBar = ({ name, level, color }) => (
   <motion.div
     initial={{ opacity: 0, x: -10 }}
@@ -141,7 +162,6 @@ const TestimonialsSection = () => {
     testimonials.find((t) => t.pathId === coursePaths[0].id)
   );
 
-  // Update active testimonial when the path changes
   useEffect(() => {
     const firstTestimonialInPath = testimonials.find(
       (t) => t.pathId === activePathId
@@ -151,15 +171,13 @@ const TestimonialsSection = () => {
     }
   }, [activePathId]);
 
-  // Filter testimonials based on the currently active path
   const currentPathTestimonials = testimonials.filter(
     (t) => t.pathId === activePathId
   );
 
-  // Find the details for the current path (for accent colors)
   const currentPathDetails = coursePaths.find((p) => p.id === activePathId);
 
-  if (!activeTestimonial || !currentPathDetails) return null; // Safety check
+  if (!activeTestimonial || !currentPathDetails) return null;
 
   return (
     <section className="py-20 md:py-18 bg-gray-50 overflow-hidden">
@@ -172,11 +190,12 @@ const TestimonialsSection = () => {
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-purple-600 mb-2">
+          {/* Badge text uses Primary Orange */}
+          <h2 className={`text-sm font-semibold uppercase tracking-wider ${PRIMARY_ORANGE_CLASS} mb-2`}>
             Success Stories
           </h2>
           <p className="text-4xl font-extrabold text-gray-900 md:text-5xl">
-            Real <span className="text-indigo-600">Growth Metrics</span> from
+            Real <span className={PRIMARY_ORANGE_CLASS}>Growth Metrics</span> from
             Our Graduates
           </p>
         </motion.div>
@@ -186,6 +205,11 @@ const TestimonialsSection = () => {
           {coursePaths.map((path) => {
             const isActive = path.id === activePathId;
             const Icon = path.icon;
+            
+            // Determine active/inactive colors based on theme accent
+            const activeAccentClass = `${path.accent} ${path.border} shadow-xl ring-2 ring-offset-2 ${path.ring.replace('text', 'ring')}`;
+            const inactiveClass = "bg-white border border-gray-300 text-gray-600 hover:bg-gray-100";
+
             return (
               <motion.button
                 key={path.id}
@@ -193,9 +217,7 @@ const TestimonialsSection = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.98 }}
                 className={`flex items-center px-6 py-3 rounded-full font-semibold transition-all duration-300 shadow-md ${
-                  isActive
-                    ? `bg-white border-2 ${path.accent} shadow-xl ring-2 ring-offset-2 ring-indigo-400`
-                    : "bg-white border border-gray-300 text-gray-600 hover:bg-gray-100"
+                  isActive ? activeAccentClass : inactiveClass
                 }`}
               >
                 <Icon
@@ -211,23 +233,26 @@ const TestimonialsSection = () => {
 
         {/* 2. MAIN SPOTLIGHT AREA (Active Testimonial & Metrics) */}
         <motion.div
-          key={activePathId + "spotlight"} // Key change forces re-render/animation
+          key={activePathId + "spotlight"}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="grid grid-cols-1 lg:grid-cols-3 gap-8 p-8 bg-white rounded-3xl shadow-2xl border-t-4 border-indigo-200"
+          // Card border and background accent shifted to primary blue theme
+          className="grid grid-cols-1 lg:grid-cols-3 gap-8 p-8 bg-white rounded-3xl shadow-2xl border-t-4 border-sky-200"
         >
           {/* LEFT: Quote Block */}
           <div className="lg:col-span-2 relative p-6 md:p-8 bg-white rounded-xl border border-gray-100 shadow-inner">
-            <Quote className="w-12 h-12 text-blue-100 absolute top-4 left-4" />
+            {/* Quote icon color is now a subtle primary blue shade */}
+            <Quote className={`w-12 h-12 text-sky-100 absolute top-4 left-4 ${PRIMARY_BLUE_CLASS.replace('text', 'text-opacity-20')}`} />
             <p className="text-2xl italic text-gray-800 leading-relaxed pt-6 mb-8">
               "{activeTestimonial.quote}"
             </p>
 
             {/* Author */}
             <div className="flex items-center border-t border-gray-100 pt-4">
-              <div className="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mr-4">
-                <Briefcase className="w-6 h-6 text-indigo-600" />
+              {/* Icon background/color use primary blue theme */}
+              <div className={`w-12 h-12 ${LIGHT_BLUE_ACCENT} rounded-full flex items-center justify-center mr-4`}>
+                <Briefcase className={`w-6 h-6 ${PRIMARY_BLUE_CLASS}`} />
               </div>
               <div>
                 <p className="text-lg font-bold text-gray-900">
@@ -243,13 +268,14 @@ const TestimonialsSection = () => {
           {/* RIGHT: Skill Metrics and Switchers */}
           <div className="lg:col-span-1 p-6 bg-gray-50 rounded-xl">
             <h4
+              // Title text now uses the active path's accent color (Blue or Orange)
               className={`text-xl font-bold mb-6 flex items-center ${currentPathDetails.accent}`}
             >
               <TrendingUp className="w-5 h-5 mr-2" />
               Skills Mastered:
             </h4>
 
-            {/* Skill Bars */}
+            {/* Skill Bars (Colors unchanged for realistic data representation) */}
             <div className="space-y-4 mb-8">
               {activeTestimonial.skills.map((skill, index) => (
                 <SkillBar
@@ -269,13 +295,14 @@ const TestimonialsSection = () => {
             <div className="space-y-3">
               {currentPathTestimonials
                 .filter((t) => t.id !== activeTestimonial.id)
-                .slice(0, 3) // Show up to 3 quick switchers
+                .slice(0, 3)
                 .map((t) => (
                   <motion.div
                     key={t.id}
                     onClick={() => setActiveTestimonial(t)}
                     whileHover={{ x: 5 }}
-                    className="p-3 bg-white border border-gray-200 rounded-lg flex items-center justify-between cursor-pointer hover:bg-indigo-50 transition duration-200"
+                    // Hover color uses soft blue accent
+                    className={`p-3 bg-white border border-gray-200 rounded-lg flex items-center justify-between cursor-pointer hover:${LIGHT_BLUE_ACCENT} transition duration-200`}
                   >
                     <div>
                       <p className="text-sm font-semibold text-gray-800">
@@ -283,7 +310,8 @@ const TestimonialsSection = () => {
                       </p>
                       <p className="text-xs text-gray-500">{t.role}</p>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-indigo-500" />
+                    {/* Chevron icon uses the currently active accent color (Blue or Orange) */}
+                    <ChevronRight className={`w-4 h-4 ${currentPathDetails.accent}`} />
                   </motion.div>
                 ))}
             </div>

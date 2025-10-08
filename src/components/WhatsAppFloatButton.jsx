@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import { FaWhatsapp } from "react-icons/fa";
 
 export default function WhatsAppFloatingButton() {
-  const phone = "917008463002"; // Your WhatsApp number without '+'
-  const defaultMessage = "Hi there! I'm interested in your Tour packages.";
+  const phone = "917789041588"; // Your WhatsApp number without '+'
+  const defaultMessage = "Hi there! I'm interested in your Courses.";
 
   const [isMobileViewport, setIsMobileViewport] = useState(false);
 

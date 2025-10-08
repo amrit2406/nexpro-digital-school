@@ -9,12 +9,13 @@ import ScrollToTop from './components/ScrollToTop';
 import AboutPage from './pages/About';
 import CoursesPage from './pages/Courses';
 import ContactPage from './pages/Contact';
-import CourseDetailsPage from './components/CourseDetails';
+// import CourseDetailsPage from './components/CourseDetails';
 import SyllabusPage from './pages/Syllabus';
 import SyllabusDetailsPage from './components/SyllabusDetails';
 import PopupForm from './components/Pop';
 import WhyChooseUsPage from './pages/WhyPage';
 import FAQPage from './pages/FaqP';
+import CourseDetailsPage from './pages/CourseDetails';
 
 function App() {
   return (

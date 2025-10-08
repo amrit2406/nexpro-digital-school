@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom"; // 👈 import Link
 import {
   Mail,
   Phone,
@@ -11,6 +12,13 @@ import {
   ChevronRight,
 } from "lucide-react";
 
+// --- Custom Theme Colors ---
+const PRIMARY_BLUE_CLASS = "text-[#1D71B8]";
+const PRIMARY_BLUE_HOVER_CLASS = "hover:text-[#1D71B8]";
+const DARK_BLUE_BORDER_CLASS = "border-[#134978]";
+const PRIMARY_ORANGE_CLASS = "text-[#F88D1A]";
+// --- End Custom Theme Colors ---
+
 const quickLinks = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
@@ -20,23 +28,23 @@ const quickLinks = [
 ];
 
 const courses = [
-  { name: "Full Stack Development", href: "#" },
-  { name: "Digital Marketing Mastery", href: "#" },
-  { name: "Python & Data Science", href: "#" },
-  { name: "UI/UX Design Path", href: "#" },
+  { name: "Full Stack Development", href: "/courses/full-stack-dev" },
+  { name: "Digital Marketing Mastery", href: "/courses/digital-marketing" },
+  { name: "Python & Data Science", href: "/courses/python-dev" },
+  { name: "Wordpress Development", href: "/courses/wordpress-dev" },
 ];
 
 const socialLinks = [
-  { icon: Facebook, href: "#", label: "Facebook" },
-  { icon: Twitter, href: "#", label: "Twitter" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Instagram, href: "#", label: "Instagram" },
+  { icon: Facebook, href: "https://www.facebook.com/nexprosolution1/", label: "Facebook" },
+  // { icon: Twitter, href: "#", label: "Twitter" },
+  { icon: Linkedin, href: "https://www.linkedin.com/company/nexpro-solution/?viewAsMember=true", label: "LinkedIn" },
+  { icon: Instagram, href: "https://www.instagram.com/nexpro_solution/?fbclid=IwZXh0bgNhZW0CMTEAAR3wdb0a6jVgArT_8VsAG5SDL44Jr_bvDnn_m-XPN_NY8NLa0dsIyKTpz5g_aem_qFOomxn9O6UK8VfIx6vJNg", label: "Instagram" },
 ];
 
 const FooterSection = () => {
   return (
     <motion.footer
-      className="bg-gray-900 border-t border-indigo-900 pt-20 pb-10"
+      className={`bg-gray-900 border-t ${DARK_BLUE_BORDER_CLASS} pt-20 pb-10`}
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.1 }}
@@ -48,7 +56,7 @@ const FooterSection = () => {
           {/* 1️⃣ Brand / About */}
           <div className="space-y-6">
             <h2 className="text-3xl font-extrabold text-white">
-              Nex<span className="text-indigo-400">Pro</span>
+              Nex<span className={PRIMARY_ORANGE_CLASS}>Pro</span>
             </h2>
             <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
               Empowering the next generation of digital professionals with
@@ -67,7 +75,7 @@ const FooterSection = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="text-gray-400 hover:text-indigo-400 transition duration-200"
+                    className={`text-gray-400 ${PRIMARY_ORANGE_CLASS} transition duration-200`}
                   >
                     <Icon className="w-5 h-5" />
                   </a>
@@ -84,13 +92,13 @@ const FooterSection = () => {
             <ul className="space-y-3">
               {quickLinks.map((link, i) => (
                 <li key={i}>
-                  <a
-                    href={link.href}
-                    className="group flex items-center text-gray-400 text-sm hover:text-indigo-400 transition duration-200"
+                  <Link
+                    to={link.href} // 👈 using React Router Link
+                    className={`group flex items-center text-gray-400 text-sm ${PRIMARY_BLUE_HOVER_CLASS} transition duration-200`}
                   >
                     <ChevronRight className="w-3.5 h-3.5 mr-2 opacity-50 group-hover:opacity-80" />
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -104,13 +112,13 @@ const FooterSection = () => {
             <ul className="space-y-3">
               {courses.map((link, i) => (
                 <li key={i}>
-                  <a
-                    href={link.href}
-                    className="group flex items-center text-gray-400 text-sm hover:text-indigo-400 transition duration-200"
+                  <Link
+                    to={link.href} // 👈 using React Router Link
+                    className={`group flex items-center text-gray-400 text-sm ${PRIMARY_BLUE_HOVER_CLASS} transition duration-200`}
                   >
                     <ChevronRight className="w-3.5 h-3.5 mr-2 opacity-50 group-hover:opacity-80" />
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -123,22 +131,22 @@ const FooterSection = () => {
             </h3>
             <div className="space-y-4 text-sm text-gray-400">
               <a
-                href="mailto:admissions@nexpro.in"
-                className="flex items-center hover:text-indigo-400 transition"
+                href="mailto:info@nexprodigitalschool.com"
+                className={`flex items-center ${PRIMARY_BLUE_HOVER_CLASS} transition`}
               >
-                <Mail className="w-4 h-4 mr-3 text-indigo-400" />
-                admissions@nexpro.in
+                <Mail className={`w-4 h-4 mr-3 ${PRIMARY_BLUE_CLASS}`} />
+                info@nexprodigitalschool.com
               </a>
               <a
-                href="tel:+918001234567"
-                className="flex items-center hover:text-indigo-400 transition"
+                href="tel:+917789041588"
+                className={`flex items-center ${PRIMARY_BLUE_HOVER_CLASS} transition`}
               >
-                <Phone className="w-4 h-4 mr-3 text-indigo-400" />
-                +91 800-123-4567
+                <Phone className={`w-4 h-4 mr-3 ${PRIMARY_BLUE_CLASS}`} />
+                +91 7789041588
               </a>
               <div className="flex items-start">
-                <MapPin className="w-4 h-4 mr-3 text-indigo-400 mt-0.5" />
-                Gurugram, Haryana, India
+                <MapPin className={`w-4 h-4 mr-3 ${PRIMARY_BLUE_CLASS} mt-0.5`} />
+                Plot No 414, Near Palamandap, Rashulgrah, Bhubaneswar 751010
               </div>
             </div>
           </div>
@@ -147,18 +155,8 @@ const FooterSection = () => {
         {/* === Bottom Section === */}
         <div className="mt-10 flex flex-col md:flex-row justify-center items-center gap-6">
           <p className="text-sm text-gray-500">
-            &copy; {new Date().getFullYear()} NexPro Digital School. All rights
-            reserved.
+            &copy; {new Date().getFullYear()} NexPro Digital School. All rights reserved.
           </p>
-
-          {/* <div className="flex space-x-6 text-sm">
-            <a href="#" className="text-gray-500 hover:text-gray-300 transition">
-              Privacy Policy
-            </a>
-            <a href="#" className="text-gray-500 hover:text-gray-300 transition">
-              Terms of Service
-            </a>
-          </div> */}
         </div>
       </div>
     </motion.footer>
