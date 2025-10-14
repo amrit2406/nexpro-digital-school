@@ -187,12 +187,13 @@ const NavbarComponent = () => {
                   </Link>
                 ))}
 
-                {/* === Courses Dropdown (Now next to About) === */}
+                {/* === Courses Dropdown (Final Fixed Version) === */}
                 <div
                   className="relative"
                   onMouseEnter={() => setIsCoursesHovered(true)}
                   onMouseLeave={() => setIsCoursesHovered(false)}
                 >
+                  {/* Trigger Button */}
                   <button className="text-sm font-medium text-gray-600 hover:text-[#1D71B8] border-b-2 border-transparent hover:border-[#1D71B8] inline-flex items-center transition duration-300">
                     Courses
                     <ChevronRight
@@ -202,18 +203,26 @@ const NavbarComponent = () => {
                     />
                   </button>
 
+                  {/* Dropdown */}
                   <motion.div
                     initial="hidden"
                     animate={isCoursesHovered ? "visible" : "hidden"}
-                    variants={dropdownVariants}
-                    className="absolute left-1/2 transform -translate-x-1/2 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black/5 z-50"
+                    variants={{
+                      hidden: { opacity: 0, y: 5, pointerEvents: "none" },
+                      visible: { opacity: 1, y: 0, pointerEvents: "auto" },
+                    }}
+                    transition={{ duration: 0.2 }}
+                    className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black/5 z-50"
+                    onMouseEnter={() => setIsCoursesHovered(true)} // ✅ keep open while hovering dropdown
+                    onMouseLeave={() => setIsCoursesHovered(false)} // ✅ close when fully left
                   >
                     <div className="py-1">
                       {coursesList.map((course) => (
                         <Link
                           key={course.name}
                           to={course.to}
-                          className="block px-4 py-2 text-sm text-gray-700 hover:text-[#1D71B8] hover:bg-gray-50"
+                          onClick={() => setIsCoursesHovered(false)} // ✅ close only after click
+                          className="block px-4 py-2 text-sm text-gray-700 hover:text-[#1D71B8] hover:bg-gray-50 transition-colors"
                         >
                           {course.name}
                         </Link>
@@ -339,85 +348,174 @@ const NavbarComponent = () => {
       />
 
       {/* === Popup Form Modal === */}
+
       {showForm && (
-        <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-[60] px-4 py-4">
-          <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl overflow-hidden relative flex flex-col lg:flex-row transform scale-95 md:scale-100 transition-all duration-300">
-            {/* Close Button */}
+        <div className="fixed inset-0 bg-gray-900/60 backdrop-blur-sm flex items-center justify-center z-[60] p-0 sm:p-4 md:p-8">
+          {/* Modal Container: Adjusted max-w to ensure it doesn't look too small on large screens but is full-width on mobile */}
+          <div className="bg-white rounded-none sm:rounded-3xl shadow-2xl w-full max-w-sm sm:max-w-xl md:max-w-4xl overflow-hidden relative flex flex-col lg:flex-row transform transition-all duration-500 scale-100 ease-out border border-gray-100 h-full sm:h-auto">
+            {/* Close Button: Elevated and visually distinct */}
             <button
               onClick={() => setShowForm(false)}
-              className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 z-10 p-1 bg-white rounded-full shadow"
+              className="absolute top-4 right-4 text-gray-700 hover:text-[#1D71B8] transition duration-200 z-50 p-2 bg-white rounded-full shadow-lg hover:shadow-xl"
               aria-label="Close form"
             >
-              <X className="h-5 w-5" />
+              <X className="h-6 w-6" />
             </button>
 
-            {/* Left Image Section - hidden on mobile */}
+            {/* Left Visual Section: HIDDEN on mobile (sm and smaller) to prioritize form space */}
             <div
-              className="hidden lg:flex relative w-1/2 h-auto items-center justify-center"
+              className="hidden lg:flex relative w-full lg:w-5/12 p-8 items-center justify-center rounded-l-3xl"
               style={{
-                background: "linear-gradient(135deg, #1D71B8 0%, #4AA8E2 100%)",
+                // Deep, vibrant gradient for a premium feel
+                background: "linear-gradient(145deg, #1D71B8 0%, #4AA8E2 100%)",
               }}
             >
-              <img
-                src={pop}
-                alt="Learning illustration"
-                className="w-4/5 h-auto object-contain drop-shadow-lg"
+              <div
+                className="absolute inset-0 opacity-10"
+                style={{
+                  backgroundImage: "url('data:image/svg+xml;base64,...')",
+                }}
               />
+
+              <div className="text-center p-4 z-10">
+                <img
+                  src={pop} // Your illustration asset
+                  alt="A student successfully learning with NexPro"
+                  className="w-full h-auto max-h-72 object-contain drop-shadow-2xl transition duration-500 hover:scale-[1.02] cursor-pointer"
+                />
+                <h3 className="text-white text-2xl font-semibold mt-6 mb-2">
+                  Your Future Starts Now.
+                </h3>
+                <p className="text-blue-100 text-sm opacity-90">
+                  Join thousands of successful learners on the path to mastery
+                  with personalized guidance.
+                </p>
+              </div>
             </div>
 
-            {/* Right Form Section */}
-            <div className="w-full lg:w-1/2 p-6 sm:p-8 relative">
-              <h2
-                className={`text-2xl font-bold text-center mb-6 ${PRIMARY_BLUE_CLASS}`}
-              >
-                Start Learning with NexPro
+            {/* Right Form Section: Takes full width on mobile (100%), 7/12 on large screens */}
+            <div className="w-full lg:w-7/12 p-6 xs:p-8 sm:p-10 relative overflow-y-auto">
+              <h2 className="text-3xl font-extrabold text-gray-800 mb-2 mt-4 sm:mt-0">
+                Unlock Your Learning
               </h2>
+              <p
+                className={`text-lg mb-8 font-medium ${
+                  PRIMARY_BLUE_CLASS || "text-[#1D71B8]"
+                }`}
+              >
+                Start Learning with **NexPro** Today.
+              </p>
 
-              <form onSubmit={handleSubmit} className="space-y-2">
-                {/* Input Fields */}
-                {["name", "number", "email", "subject"].map((field) => (
-                  <div key={field}>
-                    <label className="block text-sm font-medium text-gray-700 capitalize">
-                      {field === "number"
-                        ? "Phone Number"
-                        : field === "subject"
-                        ? "Subject Interested In"
-                        : field}
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {/* Input Fields: Single column on mobile, 2-column grid from small screen up */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Name Input */}
+                  <div>
+                    <label
+                      htmlFor="name"
+                      className="block text-sm font-semibold text-gray-700"
+                    >
+                      Full Name
                     </label>
                     <input
-                      type={
-                        field === "email"
-                          ? "email"
-                          : field === "number"
-                          ? "tel"
-                          : "text"
-                      }
-                      name={field}
+                      id="name"
+                      type="text"
+                      name="name"
                       required
-                      className="mt-1 w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-[#1D71B8] focus:border-[#1D71B8] transition duration-200"
+                      placeholder="John Doe"
+                      className="mt-1 w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm placeholder-gray-400 focus:ring-2 focus:ring-[#1D71B8] focus:border-[#1D71B8] transition duration-300 ease-in-out shadow-sm"
                     />
                   </div>
-                ))}
+
+                  {/* Phone Number Input */}
+                  <div>
+                    <label
+                      htmlFor="number"
+                      className="block text-sm font-semibold text-gray-700"
+                    >
+                      Phone Number
+                    </label>
+                    <input
+                      id="number"
+                      type="tel"
+                      name="number"
+                      required
+                      placeholder="(+XX) XXXXX XXXXX"
+                      className="mt-1 w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm placeholder-gray-400 focus:ring-2 focus:ring-[#1D71B8] focus:border-[#1D71B8] transition duration-300 ease-in-out shadow-sm"
+                    />
+                  </div>
+
+                  {/* Email Input */}
+                  <div>
+                    <label
+                      htmlFor="email"
+                      className="block text-sm font-semibold text-gray-700"
+                    >
+                      Email Address
+                    </label>
+                    <input
+                      id="email"
+                      type="email"
+                      name="email"
+                      required
+                      placeholder="you@example.com"
+                      className="mt-1 w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm placeholder-gray-400 focus:ring-2 focus:ring-[#1D71B8] focus:border-[#1D71B8] transition duration-300 ease-in-out shadow-sm"
+                    />
+                  </div>
+
+                  {/* Subject Input */}
+                  <div>
+                    <label
+                      htmlFor="subject"
+                      className="block text-sm font-semibold text-gray-700"
+                    >
+                      Subject Interested In
+                    </label>
+                    <input
+                      id="subject"
+                      type="text"
+                      name="subject"
+                      required
+                      placeholder="e.g., Math, Programming, Science"
+                      className="mt-1 w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm placeholder-gray-400 focus:ring-2 focus:ring-[#1D71B8] focus:border-[#1D71B8] transition duration-300 ease-in-out shadow-sm"
+                    />
+                  </div>
+                </div>
 
                 {/* Message */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">
-                    Message
+                  <label
+                    htmlFor="message"
+                    className="block text-sm font-semibold text-gray-700"
+                  >
+                    Message (Optional)
                   </label>
                   <textarea
+                    id="message"
                     name="message"
-                    rows="2"
-                    className="mt-1 w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-[#1D71B8] focus:border-[#1D71B8] transition duration-200"
+                    rows="3"
+                    placeholder="Tell us a little about your learning goals..."
+                    className="mt-1 w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm placeholder-gray-400 focus:ring-2 focus:ring-[#1D71B8] focus:border-[#1D71B8] transition duration-300 ease-in-out shadow-sm"
                   />
                 </div>
 
                 {/* Submit Button */}
                 <button
                   type="submit"
-                  className={`w-full ${PRIMARY_ORANGE_BG} text-white font-medium py-2 rounded-md ${PRIMARY_ORANGE_HOVER_BG} transition duration-300 transform hover:scale-105 shadow-md mt-4 flex items-center justify-center gap-2`}
+                  className={`w-full ${
+                    PRIMARY_ORANGE_BG || "bg-orange-500"
+                  } text-white font-bold text-lg py-3 rounded-xl ${
+                    PRIMARY_ORANGE_HOVER_BG || "hover:bg-orange-600"
+                  } transition duration-300 transform hover:scale-[1.01] shadow-xl hover:shadow-2xl mt-6 flex items-center justify-center gap-3`}
                 >
-                  <Zap className="w-4 h-4" /> Send via WhatsApp
+                  <Zap className="w-5 h-5" /> Connect via WhatsApp
                 </button>
+
+                {/* Subtext/Privacy */}
+                <p className="text-xs text-gray-500 text-center pt-2 pb-4">
+                  We respect your privacy. Your information will only be used to
+                  contact you regarding your inquiry.
+                </p>
               </form>
             </div>
           </div>

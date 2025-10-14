@@ -1,7 +1,21 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Code, Megaphone, Laptop, Database, Clock, BookOpen, ChevronRight, Globe } from 'lucide-react';
+import { 
+  Code, 
+  Megaphone, 
+  Laptop, 
+  Database, 
+  Clock, 
+  BookOpen, 
+  ChevronRight, 
+  Globe,
+  Users,
+  Award,
+  Star,
+  TrendingUp,
+  Lightbulb
+} from 'lucide-react';
 
 // --- Custom Color Definitions ---
 const PRIMARY_BLUE_CLASS = 'text-[#1D71B8]'; 
@@ -23,6 +37,9 @@ const courseDetails = [
     price: '₹28,999',
     originalPrice: '38,999',
     weeks: 14,
+    features: ['SEO Optimization', 'Social Media Strategy', 'Google Ads', 'Analytics'],
+    rating: 4.8,
+    students: 1250,
   },
   {
     id: 'full-stack-dev',
@@ -32,6 +49,9 @@ const courseDetails = [
     price: '₹35,999',
     originalPrice: '49,999',
     weeks: 20,
+    features: ['React & Node.js', 'MongoDB', 'Express.js', 'Cloud Deployment'],
+    rating: 4.9,
+    students: 2100,
   },
   {
     id: 'frontend-dev',
@@ -41,16 +61,10 @@ const courseDetails = [
     price: '₹22,999',
     originalPrice: '31,999',
     weeks: 12,
+    features: ['React Mastery', 'Advanced CSS', 'Responsive Design', 'Accessibility'],
+    rating: 4.7,
+    students: 980,
   },
-  // {
-  //   id: 'python-dev',
-  //   name: 'Python Developer',
-  //   icon: Database,
-  //   description: 'Specialized training in Python for data science, backend APIs, and machine learning basics.',
-  //   price: '₹31,999',
-  //   originalPrice: '41,999',
-  //   weeks: 16,
-  // },
   {
     id: 'wordpress-dev',
     name: 'WordPress Developer',
@@ -59,6 +73,9 @@ const courseDetails = [
     price: '₹24,999',
     originalPrice: '33,999',
     weeks: 10,
+    features: ['Theme Development', 'Plugin Creation', 'WooCommerce', 'SEO Optimization'],
+    rating: 4.6,
+    students: 760,
   },
 ];
 
@@ -86,44 +103,79 @@ const CourseCard = ({ course }) => {
   
   return (
     <motion.div
-      className="relative p-6 bg-white rounded-2xl shadow-xl border border-gray-100 flex flex-col h-full overflow-hidden"
+      className="relative group"
       variants={cardVariants}
-      whileHover={{ scale: 1.02, boxShadow: "0 10px 20px rgba(0, 0, 0, 0.1)" }}
+      whileHover={{ y: -10 }}
       transition={{ type: 'spring', stiffness: 300 }}
     >
-      <div className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-br ${LIGHT_ORANGE_FROM} ${DARK_ORANGE_TO} opacity-20 rounded-full blur-xl transform translate-x-1/2 -translate-y-1/2`}></div>
+      {/* Card Glow Effect on Hover */}
+      <div className="absolute inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl blur opacity-25 group-hover:opacity-75 transition duration-1000"></div>
       
-      <div className="flex items-center space-x-4 mb-4">
-        <div className={`p-3 rounded-full ${LIGHT_BLUE_ACCENT_BG}`}>
-          <Icon className={`w-6 h-6 ${PRIMARY_BLUE_CLASS}`} />
+      <div className="relative bg-white rounded-2xl shadow-xl border border-gray-100 flex flex-col h-full overflow-hidden">
+        {/* Card Header with Icon */}
+        <div className="p-6 pb-4">
+          <div className="flex items-center justify-between mb-4">
+            <div className={`p-3 rounded-xl ${LIGHT_BLUE_ACCENT_BG} group-hover:bg-blue-100 transition-colors duration-300`}>
+              <Icon className={`w-6 h-6 ${PRIMARY_BLUE_CLASS} group-hover:text-blue-700 transition-colors duration-300`} />
+            </div>
+            <div className="flex items-center bg-amber-100 px-2 py-1 rounded-full">
+              <Star className="w-4 h-4 text-amber-500 fill-current mr-1" />
+              <span className="text-xs font-semibold text-amber-800">{course.rating}</span>
+            </div>
+          </div>
+          
+          <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-700 transition-colors duration-300">
+            {course.name}
+          </h3>
+          
+          <div className="flex items-center text-sm text-gray-500 mb-3">
+            <Users className="w-4 h-4 mr-1" />
+            <span>{course.students}+ students</span>
+          </div>
+          
+          <p className="text-gray-600 text-sm">{course.description}</p>
         </div>
-        <h3 className="text-xl font-bold text-gray-900">{course.name}</h3>
-      </div>
-      
-      <p className="text-gray-600 mb-6 flex-grow">{course.description}</p>
-      
-      <div className="flex justify-between items-center text-sm mb-6 p-3 bg-gray-50 rounded-lg border border-gray-100">
-        <div className="flex items-center text-gray-700 font-medium">
-          <BookOpen className={`w-4 h-4 mr-2 ${PRIMARY_BLUE_CLASS}`} />
-          {course.weeks} Weeks
+        
+        {/* Course Features */}
+        <div className="px-6 py-3 bg-blue-50 border-y border-gray-100">
+          <div className="flex flex-wrap gap-2">
+            {course.features.slice(0, 2).map((feature, index) => (
+              <span key={index} className="text-xs font-medium bg-white px-3 py-1 rounded-full text-blue-700 border border-blue-200">
+                {feature}
+              </span>
+            ))}
+            {course.features.length > 2 && (
+              <span className="text-xs font-medium bg-white px-3 py-1 rounded-full text-gray-600 border border-gray-200">
+                +{course.features.length - 2} more
+              </span>
+            )}
+          </div>
         </div>
-        <div className="flex items-center text-gray-700 font-medium">
-          <Clock className={`w-4 h-4 mr-2 ${PRIMARY_BLUE_CLASS}`} />
-          Live Classes
+        
+        {/* Course Details */}
+        <div className="flex justify-between items-center text-sm p-4 bg-white">
+          <div className="flex items-center text-gray-700 font-medium">
+            <BookOpen className={`w-4 h-4 mr-2 ${PRIMARY_BLUE_CLASS}`} />
+            {course.weeks} Weeks
+          </div>
+          <div className="flex items-center text-gray-700 font-medium">
+            <Clock className={`w-4 h-4 mr-2 ${PRIMARY_BLUE_CLASS}`} />
+            Live Classes
+          </div>
         </div>
-      </div>
 
-      {/* Use React Router Link for navigation */}
-      <div className="mt-auto pt-4 border-t border-gray-100">
-        <Link
-          to={`/courses/${course.id}`}
-          className={`group flex items-center justify-center w-full py-3 rounded-xl font-semibold transition-all duration-300 shadow-lg 
-            bg-gradient-to-r ${LIGHT_ORANGE_FROM} ${PRIMARY_ORANGE_BG_CLASS} text-white 
-            hover:from-[#F88D1A] ${DARK_ORANGE_TO} hover:shadow-xl`}
-        >
-          View Details
-          <ChevronRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
-        </Link>
+        {/* CTA Button */}
+        <div className="mt-auto p-4 pt-0">
+          <Link
+            to={`/courses/${course.id}`}
+            className={`group flex items-center justify-center w-full py-3 rounded-xl font-semibold transition-all duration-300 shadow-lg 
+              bg-gradient-to-r ${LIGHT_ORANGE_FROM} ${PRIMARY_ORANGE_BG_CLASS} text-white 
+              hover:from-[#F88D1A] ${DARK_ORANGE_TO} hover:shadow-xl transform hover:scale-[1.02]`}
+          >
+            View Details
+            <ChevronRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
       </div>
     </motion.div>
   );
@@ -132,27 +184,72 @@ const CourseCard = ({ course }) => {
 // --- Main Courses Section ---
 const CoursesSection = () => {
   return (
-    <section className="py-20 md:py-18 bg-gray-50 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-20 md:py-24 bg-gradient-to-br from-white to-blue-50 relative overflow-hidden">
+      {/* Background Decorations */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-20 right-10 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
+        <div className="absolute bottom-20 left-10 w-72 h-72 bg-orange-200 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-cyan-200 rounded-full mix-blend-multiply filter blur-xl opacity-10 animate-blob animation-delay-4000"></div>
+      </div>
+
+      {/* Geometric Pattern */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 25px 25px, #1D71B8 2%, transparent 0%), radial-gradient(circle at 75px 75px, #1D71B8 2%, transparent 0%)', backgroundSize: '100px 100px' }}></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
+        {/* Section Header */}
         <motion.div
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-20"
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className={`text-sm font-semibold uppercase tracking-wider ${PRIMARY_ORANGE_CLASS} mb-2`}>
-            Our Core Programs
-          </h2>
-          <p className="text-4xl font-extrabold text-gray-900 md:text-5xl">
+          <motion.div 
+            className="inline-flex items-center px-4 py-2 rounded-full bg-orange-100 border border-orange-200 mb-6"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <Lightbulb className={`w-4 h-4 ${PRIMARY_ORANGE_CLASS} mr-2`} />
+            <span className={`text-sm font-semibold ${PRIMARY_ORANGE_CLASS}`}>
+              Our Core Programs
+            </span>
+          </motion.div>
+          
+          <motion.h2 
+            className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
             Choose Your <span className={PRIMARY_ORANGE_CLASS}>Career Path</span>
-          </p>
-          <p className="mt-4 text-xl text-gray-600">
+          </motion.h2>
+          
+          <motion.div 
+            className="w-24 h-1 bg-gradient-to-r from-orange-400 to-orange-600 mx-auto rounded-full mb-6"
+            initial={{ width: 0 }}
+            whileInView={{ width: 96 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          ></motion.div>
+          
+          <motion.p 
+            className="text-lg text-gray-600 max-w-2xl mx-auto"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+          >
             Select from our most in-demand, placement-focused courses designed by industry leaders.
-          </p>
+          </motion.p>
         </motion.div>
 
+        {/* Course Cards Grid */}
         <motion.div
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
           variants={containerVariants}
@@ -165,19 +262,26 @@ const CoursesSection = () => {
           ))}
         </motion.div>
 
+        {/* Call to Action */}
         <motion.div
-          className="mt-16 text-center"
+          className="mt-20 text-center"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.6, delay: 0.5 }}
         >
-          <p className="text-lg text-gray-700 mb-4">
-            Not sure which course is right for you?
-          </p>
+          <div className="inline-flex items-center bg-white px-6 py-4 rounded-2xl shadow-lg border border-gray-100 mb-6">
+            <div className="mr-4 p-3 bg-blue-100 rounded-full">
+              <TrendingUp className={`w-6 h-6 ${PRIMARY_BLUE_CLASS}`} />
+            </div>
+            <p className="text-lg text-gray-700">
+              Not sure which course is right for you?
+            </p>
+          </div>
+          
           <Link
             to="/contact"
-            className={`inline-flex items-center px-8 py-3 border border-transparent text-lg font-medium rounded-full text-white 
+            className={`inline-flex items-center px-8 py-4 border border-transparent text-lg font-semibold rounded-full text-white 
               bg-gradient-to-r ${LIGHT_ORANGE_FROM} ${PRIMARY_ORANGE_BG_CLASS} transition duration-300 shadow-lg 
               hover:from-[#F88D1A] ${DARK_ORANGE_TO} hover:shadow-xl transform hover:scale-[1.03]`}
           >
@@ -187,6 +291,31 @@ const CoursesSection = () => {
         </motion.div>
 
       </div>
+
+      {/* Bottom Wave Decoration */}
+      {/* <div className="absolute bottom-0 left-0 w-full">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" className="w-full h-16 md:h-24">
+          <path fill="#ffffff" fillOpacity="1" d="M0,64L48,80C96,96,192,128,288,128C384,128,480,96,576,85.3C672,75,768,85,864,90.7C960,96,1056,96,1152,90.7C1248,85,1344,75,1392,69.3L1440,64L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
+        </svg>
+      </div> */}
+
+      <style jsx>{`
+        @keyframes blob {
+          0% { transform: translate(0px, 0px) scale(1); }
+          33% { transform: translate(30px, -50px) scale(1.1); }
+          66% { transform: translate(-20px, 20px) scale(0.9); }
+          100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+          animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+          animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+          animation-delay: 4s;
+        }
+      `}</style>
     </section>
   );
 };
