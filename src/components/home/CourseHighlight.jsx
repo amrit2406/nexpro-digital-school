@@ -42,7 +42,7 @@ const courseDetails = [
     students: 1250,
   },
   {
-    id: 'full-stack-dev',
+    id: 'fullstack-laravel',
     name: 'Full Stack Developer',
     icon: Code,
     description: 'Build end-to-end applications using MERN stack, database management, and cloud deployment.',
@@ -54,7 +54,7 @@ const courseDetails = [
     students: 2100,
   },
   {
-    id: 'frontend-dev',
+    id: 'frontend',
     name: 'Frontend Developer',
     icon: Laptop,
     description: 'Deep dive into React, advanced CSS, and responsive, accessible design principles.',
@@ -66,7 +66,7 @@ const courseDetails = [
     students: 980,
   },
   {
-    id: 'wordpress-dev',
+    id: 'wordpress-development',
     name: 'WordPress Developer',
     icon: Globe,
     description: 'Learn to design, develop, and deploy professional WordPress websites with custom themes and plugins.',
@@ -78,6 +78,7 @@ const courseDetails = [
     students: 760,
   },
 ];
+
 
 // --- Framer Motion Variants ---
 const containerVariants = {

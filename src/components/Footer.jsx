@@ -11,6 +11,7 @@ import {
   Instagram,
   ChevronRight,
 } from "lucide-react";
+import logo from "../assets/nds.png";
 
 // --- Custom Theme Colors ---
 const PRIMARY_BLUE_CLASS = "text-[#1D71B8]";
@@ -35,10 +36,22 @@ const courses = [
 ];
 
 const socialLinks = [
-  { icon: Facebook, href: "https://www.facebook.com/nexprosolution1/", label: "Facebook" },
+  {
+    icon: Facebook,
+    href: "https://www.facebook.com/nexprosolution1/",
+    label: "Facebook",
+  },
   // { icon: Twitter, href: "#", label: "Twitter" },
-  { icon: Linkedin, href: "https://www.linkedin.com/company/nexpro-solution/?viewAsMember=true", label: "LinkedIn" },
-  { icon: Instagram, href: "https://www.instagram.com/nexpro_solution/?fbclid=IwZXh0bgNhZW0CMTEAAR3wdb0a6jVgArT_8VsAG5SDL44Jr_bvDnn_m-XPN_NY8NLa0dsIyKTpz5g_aem_qFOomxn9O6UK8VfIx6vJNg", label: "Instagram" },
+  {
+    icon: Linkedin,
+    href: "https://www.linkedin.com/company/nexpro-solution/?viewAsMember=true",
+    label: "LinkedIn",
+  },
+  {
+    icon: Instagram,
+    href: "https://www.instagram.com/nexpro_solution/?fbclid=IwZXh0bgNhZW0CMTEAAR3wdb0a6jVgArT_8VsAG5SDL44Jr_bvDnn_m-XPN_NY8NLa0dsIyKTpz5g_aem_qFOomxn9O6UK8VfIx6vJNg",
+    label: "Instagram",
+  },
 ];
 
 const FooterSection = () => {
@@ -55,9 +68,14 @@ const FooterSection = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-14 border-b border-gray-800 pb-14">
           {/* 1️⃣ Brand / About */}
           <div className="space-y-6">
-            <h2 className="text-3xl font-extrabold text-white">
-              Nex<span className={PRIMARY_ORANGE_CLASS}>Pro</span>
+            <h2 className="text-3xl font-extrabold">
+              <img
+                src={logo}
+                alt="NexPro Logo"
+                className="h-16 bg-white rounded-md w-auto inline"
+              />
             </h2>
+
             <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
               Empowering the next generation of digital professionals with
               career-ready skills, hands-on training, and mentorship from
@@ -145,7 +163,9 @@ const FooterSection = () => {
                 +91 7789041588
               </a>
               <div className="flex items-start">
-                <MapPin className={`w-4 h-4 mr-3 ${PRIMARY_BLUE_CLASS} mt-0.5`} />
+                <MapPin
+                  className={`w-4 h-4 mr-3 ${PRIMARY_BLUE_CLASS} mt-0.5`}
+                />
                 Plot No 414, Near Palamandap, Rashulgrah, Bhubaneswar 751010
               </div>
             </div>
@@ -153,9 +173,21 @@ const FooterSection = () => {
         </div>
 
         {/* === Bottom Section === */}
-        <div className="mt-10 flex flex-col md:flex-row justify-center items-center gap-6">
+        <div className="mt-10 flex flex-col md:flex-row justify-center items-center gap-2 text-center">
           <p className="text-sm text-gray-500">
-            &copy; {new Date().getFullYear()} NexPro Digital School. All rights reserved.
+            &copy; {new Date().getFullYear()} NexPro Digital School. All rights
+            reserved.
+          </p>
+          <p className="text-sm text-gray-500">
+            Made and maintained by{" "}
+            <a
+              href="https://www.nexprosolution.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary-orange hover:underline"
+            >
+              NexPro Solution
+            </a>
           </p>
         </div>
       </div>

@@ -43,11 +43,20 @@ const navLinks = [
 ];
 
 const coursesList = [
+  { name: "Python Developer + ML", to: "/courses/python-ml" },
+  { name: "Full Stack Development + Laravel", to: "/courses/fullstack-laravel" },
+  { name: "IoT (Internet of Things)", to: "/courses/iot" },
+  { name: "DBMS (Database Management)", to: "/courses/dbms" },
+  { name: "Server Management", to: "/courses/server-management" },
+  { name: "DevOps", to: "/courses/devops" },
+  { name: "Java + Spring Boot", to: "/courses/java-springboot" },
+  { name: "Frontend Development", to: "/courses/frontend" },
+  { name: "Office Productivity", to: "/courses/office-productivity" },
+  { name: "Sales Training", to: "/courses/sales-training" },
+  { name: "App Development", to: "/courses/app-development-flutter" },
+  { name: "WordPress Development", to: "/courses/wordpress-development" },
   { name: "Digital Marketing", to: "/courses/digital-marketing" },
-  { name: "Frontend Development", to: "/courses/frontend-dev" },
-  { name: "Full Stack Development", to: "/courses/full-stack-dev" },
-  { name: "Python Developer", to: "/courses/python-dev" },
-  { name: "WordPress Development", to: "/courses/wordpress-dev" },
+  { name: "MERN Stack Development", to: "/courses/mern-stack" },
 ];
 
 const NavbarComponent = () => {
@@ -75,11 +84,6 @@ const NavbarComponent = () => {
   const menuVariants = {
     closed: { opacity: 0, x: "100%", transition: { duration: 0.3 } },
     open: { opacity: 1, x: 0, transition: { duration: 0.5 } },
-  };
-
-  const dropdownVariants = {
-    hidden: { opacity: 0, y: 10, transition: { duration: 0.2 } },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
   };
 
   const handleSubmit = (e) => {
@@ -145,9 +149,6 @@ const NavbarComponent = () => {
               >
                 <Instagram className="w-4 h-4" />
               </a>
-              {/* <a href="#" className="hover:text-gray-300">
-                <Twitter className="w-4 h-4" />
-              </a> */}
               <a
                 href="https://www.linkedin.com/company/nexpro-solution/?viewAsMember=true"
                 className="hover:text-gray-300"
@@ -181,7 +182,7 @@ const NavbarComponent = () => {
                   <Link
                     key={link.name}
                     to={link.to}
-                    className="text-sm font-medium text-gray-600 hover:text-[#1D71B8] border-b-2 border-transparent hover:border-[#1D71B8] transition duration-300"
+                    className="text-md font-medium text-gray-600 hover:text-[#1D71B8] border-b-2 border-transparent hover:border-[#1D71B8] transition duration-300"
                   >
                     {link.name}
                   </Link>
@@ -212,7 +213,7 @@ const NavbarComponent = () => {
                       visible: { opacity: 1, y: 0, pointerEvents: "auto" },
                     }}
                     transition={{ duration: 0.2 }}
-                    className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black/5 z-50"
+                    className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-72 rounded-md shadow-2xl bg-white ring-1 ring-black/5 z-50 max-h-80 overflow-y-auto"
                     onMouseEnter={() => setIsCoursesHovered(true)} // ✅ keep open while hovering dropdown
                     onMouseLeave={() => setIsCoursesHovered(false)} // ✅ close when fully left
                   >
@@ -272,14 +273,15 @@ const NavbarComponent = () => {
           </div>
         </div>
 
-        {/* === Mobile Menu === */}
+        {/* === Mobile Menu (FIXED) === */}
         <motion.div
           initial={false}
           animate={isOpen ? "open" : "closed"}
           variants={menuVariants}
-          className="fixed top-0 right-0 h-screen w-full max-w-sm bg-white shadow-xl lg:hidden"
+          // ADDED overflow-y-auto to allow the entire menu content to scroll
+          className="fixed top-0 right-0 h-screen w-full max-w-sm bg-white shadow-xl lg:hidden p-4 overflow-y-auto"
         >
-          <div className="p-4 pt-6 flex justify-end">
+          <div className="pt-2 flex justify-end">
             <button
               onClick={toggleMenu}
               className={`p-2 rounded-md text-gray-700 ${PRIMARY_BLUE_HOVER} hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset ${PRIMARY_BLUE_FOCUS_RING}`}
@@ -321,7 +323,7 @@ const NavbarComponent = () => {
             </div>
           </nav>
 
-          <div className="px-5 mt-6">
+          <div className="px-5 mt-6 pb-20"> {/* Added pb-20 for bottom padding/scroll safety */}
             <button
               onClick={() => {
                 toggleMenu();
@@ -403,7 +405,7 @@ const NavbarComponent = () => {
                   PRIMARY_BLUE_CLASS || "text-[#1D71B8]"
                 }`}
               >
-                Start Learning with **NexPro** Today.
+                Start Learning with NexPro Today.
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -422,7 +424,7 @@ const NavbarComponent = () => {
                       type="text"
                       name="name"
                       required
-                      placeholder="John Doe"
+                      placeholder="Enter Your Name"
                       className="mt-1 w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm placeholder-gray-400 focus:ring-2 focus:ring-[#1D71B8] focus:border-[#1D71B8] transition duration-300 ease-in-out shadow-sm"
                     />
                   </div>
@@ -440,7 +442,7 @@ const NavbarComponent = () => {
                       type="tel"
                       name="number"
                       required
-                      placeholder="(+XX) XXXXX XXXXX"
+                      placeholder="Enter Your Phone Number"
                       className="mt-1 w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm placeholder-gray-400 focus:ring-2 focus:ring-[#1D71B8] focus:border-[#1D71B8] transition duration-300 ease-in-out shadow-sm"
                     />
                   </div>
@@ -458,7 +460,7 @@ const NavbarComponent = () => {
                       type="email"
                       name="email"
                       required
-                      placeholder="you@example.com"
+                      placeholder="Enter Your Email Address"
                       className="mt-1 w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm placeholder-gray-400 focus:ring-2 focus:ring-[#1D71B8] focus:border-[#1D71B8] transition duration-300 ease-in-out shadow-sm"
                     />
                   </div>
@@ -476,7 +478,7 @@ const NavbarComponent = () => {
                       type="text"
                       name="subject"
                       required
-                      placeholder="e.g., Math, Programming, Science"
+                      placeholder="e.g., frontend, backend, digital marketing"
                       className="mt-1 w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm placeholder-gray-400 focus:ring-2 focus:ring-[#1D71B8] focus:border-[#1D71B8] transition duration-300 ease-in-out shadow-sm"
                     />
                   </div>
